@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Bricolage Grotesque – Display / Headings ─────────────────────────── */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── Outfit – Body / UI ────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Warm cream background */
+    --background: 0.97 0.012 80;
+    --foreground: 0.2 0.04 40;
+
+    /* Cards */
+    --card: 0.99 0.006 70;
+    --card-foreground: 0.2 0.04 40;
+
+    /* Popover */
+    --popover: 0.99 0.006 70;
+    --popover-foreground: 0.2 0.04 40;
+
+    /* Primary: deep saffron/amber yellow */
+    --primary: 0.72 0.19 68;
+    --primary-foreground: 0.15 0.04 40;
+
+    /* Secondary: warm orange-red */
+    --secondary: 0.96 0.015 65;
+    --secondary-foreground: 0.2 0.04 40;
+
+    /* Muted */
+    --muted: 0.94 0.018 70;
+    --muted-foreground: 0.48 0.04 60;
+
+    /* Accent: deep red */
+    --accent: 0.52 0.22 27;
+    --accent-foreground: 0.97 0.005 70;
+
+    /* Destructive */
+    --destructive: 0.52 0.22 27;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders & inputs */
+    --border: 0.88 0.025 70;
+    --input: 0.88 0.025 70;
+    --ring: 0.72 0.19 68;
+
+    /* Chart colors */
+    --chart-1: 0.72 0.19 68;
+    --chart-2: 0.62 0.22 32;
+    --chart-3: 0.66 0.21 48;
+    --chart-4: 0.82 0.16 75;
+    --chart-5: 0.55 0.18 27;
+
+    /* Sidebar */
+    --sidebar: 0.99 0.006 70;
+    --sidebar-foreground: 0.2 0.04 40;
+    --sidebar-primary: 0.72 0.19 68;
+    --sidebar-primary-foreground: 0.15 0.04 40;
+    --sidebar-accent: 0.94 0.018 70;
+    --sidebar-accent-foreground: 0.2 0.04 40;
+    --sidebar-border: 0.88 0.025 70;
+    --sidebar-ring: 0.72 0.19 68;
+
+    /* Custom brand tokens */
+    --saffron: 0.78 0.19 68;
+    --deep-red: 0.52 0.22 27;
+    --orange: 0.64 0.22 46;
+    --cream: 0.97 0.012 80;
+    --dark-brown: 0.18 0.04 40;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Bricolage Grotesque", sans-serif;
+  }
+
+  .font-body {
+    font-family: "Outfit", sans-serif;
+  }
+
+  /* Indian street food pattern — subtle dot grid */
+  .pattern-dots {
+    background-image: radial-gradient(
+      circle,
+      oklch(var(--saffron) / 0.18) 1.5px,
+      transparent 1.5px
+    );
+    background-size: 24px 24px;
+  }
+
+  /* Diagonal stripe — used in hero overlay accent */
+  .pattern-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      oklch(var(--saffron) / 0.07) 0px,
+      oklch(var(--saffron) / 0.07) 2px,
+      transparent 2px,
+      transparent 14px
+    );
+  }
+
+  /* Text stroke utility */
+  .text-stroke-red {
+    -webkit-text-stroke: 2px oklch(var(--deep-red));
+  }
+
+  /* Warm shadow */
+  .shadow-warm {
+    box-shadow:
+      0 4px 6px -1px oklch(var(--orange) / 0.2),
+      0 2px 4px -2px oklch(var(--orange) / 0.15);
+  }
+
+  .shadow-warm-lg {
+    box-shadow:
+      0 10px 25px -5px oklch(var(--orange) / 0.25),
+      0 4px 10px -4px oklch(var(--orange) / 0.2);
+  }
+}
